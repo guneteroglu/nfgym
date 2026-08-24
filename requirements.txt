@@ -1,0 +1,5 @@
+numpy>=1.24
+# Optional: the environment implements the Gymnasium API with or without it.
+gymnasium>=0.29
+# Only needed to regenerate the figures from results/*.csv
+matplotlib>=3.7
