@@ -404,3 +404,25 @@ four.
 The honest caveat: this is a budget measured against one synthetic conjunction. It
 says how much of *this* misspecification the constraint absorbs, not how much a
 real EEG protocol space would present.
+
+---
+
+## Additional experiments (December 2026 revision)
+
+Scripts and raw records added for the revised manuscript ("When does factored credit
+assignment identify a neurofeedback protocol from offline data? Baselines,
+non-additive ground truths and co-adaptive reward drift"):
+
+| File | What it produces |
+|---|---|
+| `nfgym/variants.py` | Ground-truth variants: additive, conjunctive, crossed, antagonistic |
+| `e15_baselines_designs.py` → `e15_results.jsonl` | FRD vs. main-effects regression, RRD, offline greedy bandit, LCB and BC under 5 data-collection designs, n = 25–800, 21 seeds (2,520 records) |
+| `e20_closed_loop_coadaptation.py` → `results/e20_closed_loop.csv` | Exogenous vs. controller-driven co-adaptive reward drift; naive vs. potential-based shaping |
+| `e11_artifact_variants_lib.py` | Reward classes used by `e20` |
+| `e12b_observable.py` → `e12b_observable.jsonl` | Sample-based learning from an observable table (noisy readings) |
+
+```
+python e15_baselines_designs.py
+python e20_closed_loop_coadaptation.py
+python e12b_observable.py
+```
